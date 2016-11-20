@@ -1,5 +1,5 @@
 # Welcome to the Keylogger wiki~~~~
-## Team name : 이불밖은 위험하(조)
+## Team name : 영양실(조)
 ## Team member : 김성경, 정동건, 김극동
 ### #
 ###Topic : Keylogger에 대한 설명과 keylogger기능들을 분석하고 활용하여 이를 GitHub를 통해 구현.
