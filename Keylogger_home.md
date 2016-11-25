@@ -34,14 +34,32 @@ _**//구조체의 형식으로 .notifier_call에 keylogger_notify함수의 주�
          `unsigned int value;`                                                                               
          `extern int register_keyboard_notifier(struct notifier_block *nb);`                                           
          `extern int unregister_keyboard_notifier(struct notifier_block *nb);`                                                    
-_**//키의 입력이 일어날 때마다 param구조체에 정보가 자동적으로 저장**_                                                                                                                           
-# Keylogger에서 일반적으로 사용되는 기법                                                       
- keylogger를 구현하는 과정에서 사용되는 일반적인 기법.                                                               
- 1. 리눅스 키로거                                                                                               
- (ex)
-                                                                                                    
- 1. 윈도우 키로거                                                                   
- (ex)                                                                                               
- 윈도우에서 메시지 후킹의 기능을 이용하기 위해 API함수 이용
+_**//키의 입력이 일어날 때마다 param구조체에 정보가 자동적으로 저장**_                                                               
+                                                                                                                       
+# Keylogger에서 일반적으로 사용되는 기법                                                                      
+##  keylogger를 구현하는 과정에서 사용되는 일반적인 기법.                                                                
+ _1. 리눅스 키로거_                                                                                               
+ (ex)remote 기능을 가진 keylogger!!                                                                                                                                                            
+ ![dfwdse](https://raw.githubusercontent.com/Oss9935/-OSS-keylogger/master/bigpicture.png)
+ 
+### Keylogger to remote keylogger 
+* proposal 1 : make -> inmod -> 칼라이언트 프로그램 실행 까지 자동화              
+                                            
+* 클라이언트 프로그램                                       
+     1. 백그라운드 동작                                                                                          
+     2. read 상태 유지하다가 서버에서 온 메세지 코드에 따라 응답 -> 실행                                                                          
+     3. 서버에서 부터 메세지가 오면 키로깅 결과가 저장되는 /var/log/kern.log를 읽어 키로깅 서버에게 전달
+                                 
+* 서버 프로그램(콘솔 유저 인터페이스)                                                 
+     1. get log 작동                                                                                                                   
+     2. 클라이언에게 전달 할 메세지 입력                                                                                         
+     3. q:exit(종료)                                                                                                                  
+     4. 나머지 재 입력 처리                                       
+                                         
+* 클라이언트 데이터 수신 
+     1. 데이터 수신                                                                                                 
+     2. 파일 저장                
+                                                                                                      
+               
  
                  
