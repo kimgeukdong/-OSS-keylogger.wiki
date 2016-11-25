@@ -3,7 +3,7 @@
 1. [keylogger란 무엇인가](https://github.com/kimgeukdong/-OSS-keylogger/wiki/Keylogger_home#keylogger%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80)
 1. [keylogger에서 일반적으로 사용되는 기법]()                                                                                     
      2-1. 리눅스/윈도우
-1. [리눅스를 이용한 keylogger]()
+1. [리눅스를 이용한 keylogger]()                                                                                              
 3-1. 리눅스 커널 모듈
 1. [키로거에서 추가적으로 구현할 수 있는 기능]()
 1. [기능 구현]()                                                                                                                                                                                                                                        
