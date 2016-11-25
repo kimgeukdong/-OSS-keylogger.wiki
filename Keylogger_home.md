@@ -34,8 +34,25 @@ _**//구조체의 형식으로 .notifier_call에 keylogger_notify함수의 주�
          `unsigned int value;`                                                                               
          `extern int register_keyboard_notifier(struct notifier_block *nb);`                                           
          `extern int unregister_keyboard_notifier(struct notifier_block *nb);`                                                    
-_**//키의 입력이 일어날 때마다 param구조체에 정보가 자동적으로 저장**_                                                               
-                                                                                                                       
+_**//키의 입력이 일어날 때마다 param구조체에 정보가 자동적으로 저장 -> 커널 로그에 전달**_                                                                             
+         `struct keyboard_notifier_param *param = _param;`                                                
+         `if (code == KBD_KEYCODE)`                                                                           
+          `{`                                                                          
+              `if(param->value==42 ㅣㅣ param->value==54)`                               
+              `}`                                                    
+_**//전달인자 중 코드에서 키보드와 관련된 KBD_KEYCODE코드가 있을 때만 다음 코드 수행**                                          
+_**//param->value가 42와 54일 경우는 키가 Shift인 경우-->대,소문자의 차이 방지**                                           
+
+                                                                                                                             
+### 어떻게 커널에서 키보드와 관련된 정보와 이 외의 입력되는 다른 정보를 구분하여 키로그를 수행 할 수있을까??                                                                    
+                                                                                                                                                      
+![ewflsd](https://avatars3.githubusercontent.com/u/23416034?v=3&amp;u=976a0d81aef2538d9d57f31a41f96b2baec6e414&amp;s=400)                                                                       
+                                                                                                                                             
+* 인터럽트 처리함수 커널에 키보드와 관련된 정보가 들어올 경우 등록된 키로깅 할 기능에 맞는 처리할 함수를 인터럽트 등록 해두면 인터럽                                                   트가 발생하게 되면 커널이 자동적으로 등록된 인터럽트가 어떤 종류인지 인식하여 그 인터럽트 종류에 맞는 등록된 함수를 호출하는 방식                                                       
+ 1. 디바이스 드라이버에 처리할 함수를 설정 Request_irq(irq_handier.frag "xxx",&data); //인터럽트 처리                                                                                                  
+ 2. 커널에 등록                                                                                                                                           
+ 3. 등록된 irq_desc에서 발생된 irq인터럽트 서비스 함수 호출                                                                                                       
+                                                                                                                                                                               
 # Keylogger에서 일반적으로 사용되는 기법                                                                      
 ##  keylogger를 구현하는 과정에서 사용되는 일반적인 기법.                                                                
  _1. 리눅스 키로거_                                                                                               
